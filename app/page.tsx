@@ -30,7 +30,7 @@ export default function Home() {
     <main className="min-h-screen bg-[#FAF9F7] text-[#34323B]">
       <header className="px-6 py-5">
         <p className="text-lg font-semibold tracking-widest text-[#7772B7]">
-          SHISUI NARA
+          NARA
         </p>
         <p className="text-xs tracking-widest text-gray-500">
           PHOTO JOURNEY
@@ -92,7 +92,7 @@ export default function Home() {
 
       <footer className="px-6 py-10 text-center">
         <p className="text-sm tracking-widest text-[#8984C3]">
-          SHISUI NARA PHOTO JOURNEY
+          NARA PHOTO JOURNEY
         </p>
       </footer>
     </main>
