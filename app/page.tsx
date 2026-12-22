@@ -1,5 +1,16 @@
+"use client";
 
 import Image from "next/image";
+import dynamic from "next/dynamic";
+
+const NaraMap = dynamic(() => import("./Map"), {
+  ssr: false,
+  loading: () => (
+    <div className="flex h-[450px] items-center justify-center rounded-2xl bg-[#F1EFF8] text-[#7772B7]">
+      地図を読み込み中...
+    </div>
+  ),
+});
 
 const spots = [
   {
@@ -54,39 +65,56 @@ export default function Home() {
       </section>
 
       <section className="bg-white px-6 py-16">
-        <p className="text-xs tracking-widest text-[#8984C3]">
-          EXPLORE NARA
-        </p>
-        <h2 className="mt-4 text-2xl tracking-widest">
-          奈良の風景に出会う
-        </h2>
+        <div className="mx-auto max-w-6xl">
+          <p className="text-xs tracking-widest text-[#8984C3]">
+            JOURNEY MAP
+          </p>
+          <h2 className="mt-4 text-2xl tracking-widest">
+            奈良を歩いてみよう
+          </h2>
+          <p className="mt-4 mb-8 text-sm leading-7 text-gray-500">
+            地図のピンを押すと、それぞれの場所の物語に出会えます。
+          </p>
+          <NaraMap />
+        </div>
+      </section>
 
-        <div className="mt-10 grid gap-8 md:grid-cols-3">
-          {spots.map((spot) => (
-            <article
-              key={spot.number}
-              className="overflow-hidden rounded-2xl border border-[#ECEAF5] bg-white"
-            >
-              <div className="relative h-56 w-full">
-                <Image
-                  src={spot.image}
-                  alt={spot.name}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                />
-              </div>
-              <div className="p-6">
-                <p className="text-xs tracking-widest text-[#8984C3]">
-                  {spot.category} / {spot.number}
-                </p>
-                <h3 className="mt-5 text-2xl">{spot.name}</h3>
-                <p className="mt-4 text-sm leading-7 text-gray-500">
-                  {spot.description}
-                </p>
-              </div>
-            </article>
-          ))}
+      <section className="bg-[#FAF9F7] px-6 py-16">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-xs tracking-widest text-[#8984C3]">
+            EXPLORE NARA
+          </p>
+          <h2 className="mt-4 text-2xl tracking-widest">
+            奈良の風景に出会う
+          </h2>
+
+          <div className="mt-10 grid gap-8 md:grid-cols-3">
+            {spots.map((spot) => (
+              <article
+                key={spot.number}
+                className="overflow-hidden rounded-2xl border border-[#ECEAF5] bg-white"
+              >
+                <div className="relative h-56 w-full">
+                  <Image
+                    src={spot.image}
+                    alt={spot.name}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                  />
+                </div>
+                <div className="p-6">
+                  <p className="text-xs tracking-widest text-[#8984C3]">
+                    {spot.category} / {spot.number}
+                  </p>
+                  <h3 className="mt-5 text-2xl">{spot.name}</h3>
+                  <p className="mt-4 text-sm leading-7 text-gray-500">
+                    {spot.description}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -98,4 +126,5 @@ export default function Home() {
     </main>
   );
 }
+
 
