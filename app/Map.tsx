@@ -240,6 +240,32 @@ export default function NaraMap() {
 
                 <strong>{spot.name}</strong>
                 <p>{spot.description}</p>
+<button
+  type="button"
+  onClick={() => {
+    setSelectedSpot(spot.name);
+    setTimeout(() => {
+      document
+        .getElementById("photo-post-form")
+        ?.scrollIntoView({ behavior: "smooth" });
+    }, 100);
+  }}
+  style={{
+    display: "block",
+    width: "100%",
+    padding: "12px",
+    marginTop: "12px",
+    marginBottom: "8px",
+    borderRadius: "8px",
+    border: "none",
+    background: "#7772B7",
+    color: "#FFFFFF",
+    fontWeight: "bold",
+    cursor: "pointer",
+  }}
+>
+  📷 この場所の写真を投稿する
+</button>
 
                 <button
                   onClick={() => toggleVisited(spot.name)}
@@ -267,7 +293,11 @@ export default function NaraMap() {
         ))}
       </MapContainer>
 
-      <section style={{ marginTop: "32px" }}>
+      <section
+  id="photo-post-form"
+  style={{ marginTop: "32px" }}
+>
+
         <h2 style={{ fontSize: "24px", fontWeight: "bold" }}>
           PHOTO JOURNEY
         </h2>
